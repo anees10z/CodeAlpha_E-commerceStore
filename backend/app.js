@@ -5,6 +5,7 @@ import helmet from "helmet";
 import rateLimit from "express-rate-limit";
 import mongoose from "mongoose";
 import productRoutes from "./routes/productRoutes.js";
+import authRoutes from "./routes/authRoutes.js";
 
 const app = express();
 
@@ -44,6 +45,7 @@ const limiter = rateLimit({
 });
 
 app.use("/api", limiter);
+app.use("/api/auth", authRoutes);
 app.use("/api/products", productRoutes);
 
 app.get("/api/health", (req, res) => {
