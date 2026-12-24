@@ -763,7 +763,7 @@ Through this project, I gained practical experience in:
 
 ## 👨‍💻 Author
 
-**Muhammad Anees Khan**
+**Md Anees Khan**
 
 B.Tech – Computer Science and Engineering
 
