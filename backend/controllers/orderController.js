@@ -121,7 +121,6 @@ export const checkout = async (req, res, next) => {
           throw error;
         }
 
-        // Conditional update prevents stock from becoming negative.
         const updatedProduct = await Product.findOneAndUpdate(
           {
             _id: product._id,
@@ -139,7 +138,7 @@ export const checkout = async (req, res, next) => {
 
         if (!updatedProduct) {
           const error = new Error(
-            `Insufficient stock for ${product.name}. Only ${product.stock} unit(s) were available when checkout started. Please update your cart.`
+            `Insufficient stock for ${product.name}. Please update your cart.`
           );
           error.statusCode = 400;
           throw error;
@@ -187,7 +186,6 @@ export const checkout = async (req, res, next) => {
         { session }
       );
 
-      // Clear the cart only inside the same transaction.
       cart.items = [];
       await cart.save({ session });
 
@@ -214,5 +212,60 @@ export const checkout = async (req, res, next) => {
     next(error);
   } finally {
     await session.endSession();
+  }
+};
+
+// GET /api/orders/my-orders
+export const getMyOrders = async (req, res, next) => {
+  try {
+    const orders = await Order.find({
+      user: req.user._id,
+    })
+      .select(
+        "_id items subtotal shippingFee totalAmount paymentMethod paymentStatus orderStatus createdAt"
+      )
+      .sort({ createdAt: -1 })
+      .lean();
+
+    return res.status(200).json({
+      success: true,
+      count: orders.length,
+      orders,
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
+// GET /api/orders/:orderId
+export const getOrderById = async (req, res, next) => {
+  try {
+    const { orderId } = req.params;
+
+    if (!mongoose.isValidObjectId(orderId)) {
+      return res.status(400).json({
+        success: false,
+        message: "Invalid order ID.",
+      });
+    }
+
+    const order = await Order.findOne({
+      _id: orderId,
+      user: req.user._id,
+    }).lean();
+
+    if (!order) {
+      return res.status(404).json({
+        success: false,
+        message: "Order not found.",
+      });
+    }
+
+    return res.status(200).json({
+      success: true,
+      order,
+    });
+  } catch (error) {
+    next(error);
   }
 };
