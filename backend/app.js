@@ -2,16 +2,18 @@
 import express from "express";
 import cors from "cors";
 import helmet from "helmet";
-import rateLimit from "express-rate-limit";
 import mongoose from "mongoose";
+
 import productRoutes from "./routes/productRoutes.js";
 import authRoutes from "./routes/authRoutes.js";
+import cartRoutes from "./routes/cartRoutes.js";
 
 const app = express();
 
-const allowedOrigins = (
-  process.env.FRONTEND_URL || ""
-).split(",").filter(Boolean);
+const allowedOrigins = (process.env.FRONTEND_URL || "")
+  .split(",")
+  .map((origin) => origin.trim())
+  .filter(Boolean);
 
 app.use(helmet());
 
@@ -33,20 +35,11 @@ app.use(
 
 app.use(express.json({ limit: "10kb" }));
 
-const limiter = rateLimit({
-  windowMs: 15 * 60 * 1000,
-  max: 100,
-  standardHeaders: "draft-8",
-  legacyHeaders: false,
-  message: {
-    success: false,
-    message: "Too many requests. Please try again later.",
-  },
-});
-
-app.use("/api", limiter);
+// No restrictive global limiter: normal browsing and cart operations
+// should not consume a small shared request allowance.
 app.use("/api/auth", authRoutes);
 app.use("/api/products", productRoutes);
+app.use("/api/cart", cartRoutes);
 
 app.get("/api/health", (req, res) => {
   res.status(200).json({
@@ -56,7 +49,7 @@ app.get("/api/health", (req, res) => {
       mongoose.connection.readyState === 1
         ? "Connected"
         : "Disconnected",
-    environment: process.env.NODE_ENV,
+    environment: process.env.NODE_ENV || "development",
   });
 });
 
@@ -68,11 +61,25 @@ app.use((req, res) => {
 });
 
 app.use((err, req, res, next) => {
-  console.error(err.message);
+  console.error("API Error:", err.message);
 
-  res.status(500).json({
+  if (err.message === "Not allowed by CORS") {
+    return res.status(403).json({
+      success: false,
+      message: "This origin is not allowed.",
+    });
+  }
+
+  const statusCode = Number.isInteger(err.statusCode)
+    ? err.statusCode
+    : 500;
+
+  return res.status(statusCode).json({
     success: false,
-    message: "Internal Server Error",
+    message:
+      statusCode >= 500
+        ? "Internal Server Error"
+        : err.message,
   });
 });
 

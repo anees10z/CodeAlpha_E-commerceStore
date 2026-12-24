@@ -1,29 +1,41 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
   <title>Product Details | CodeAlpha Store</title>
+
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/cart.css">
 </head>
+
 <body>
 
   <header class="navbar">
-    <a href="index.html" class="logo">CodeAlpha<span>Store.</span></a>
+    <a href="index.html" class="logo">
+      CodeAlpha<span>Store.</span>
+    </a>
+
     <nav>
       <a href="index.html">Home</a>
       <a href="products.html">Products</a>
       <a href="login.html">Login</a>
+      <a href="register.html">Register</a>
       <a href="cart.html">Cart</a>
     </nav>
   </header>
 
   <main class="container details-page">
+
     <div id="product-details">
-      <p>Loading product details...</p>
+      <div class="cart-loading">
+        <div class="loader"></div>
+        <p>Loading product details...</p>
+      </div>
     </div>
+
   </main>
 
   <footer>
@@ -31,70 +43,9 @@
   </footer>
 
   <script src="js/api.js"></script>
-  <script>
-    const detailsContainer =
-      document.getElementById("product-details");
-
-    const productId =
-      new URLSearchParams(window.location.search).get("id");
-
-    const formatPrice = (price) =>
-      new Intl.NumberFormat("en-IN", {
-        style: "currency",
-        currency: "INR",
-        maximumFractionDigits: 0,
-      }).format(price);
-
-    async function loadProductDetails() {
-      if (!productId) {
-        detailsContainer.innerHTML =
-          "<p>Product ID is missing.</p>";
-        return;
-      }
-
-      try {
-        const data = await apiRequest(
-          `/products/${encodeURIComponent(productId)}`
-        );
-
-        const product = data.product;
-
-        detailsContainer.innerHTML = `
-          <div class="details-image">
-            <img src="${product.image}" alt="${product.name}">
-          </div>
-
-          <div class="details-info">
-            <span class="category">${product.category}</span>
-            <h1>${product.name}</h1>
-            <p>${product.description}</p>
-
-            <h2 class="price">${formatPrice(product.price)}</h2>
-
-            <p class="stock">
-              ${product.stock > 0
-                ? `${product.stock} items available`
-                : "Out of stock"}
-            </p>
-
-            <button class="btn" disabled>
-              ${product.stock > 0
-                ? "Add to Cart (Coming Soon)"
-                : "Out of Stock"}
-            </button>
-
-            <p><a href="products.html">← Back to Products</a></p>
-          </div>
-        `;
-      } catch (error) {
-        detailsContainer.textContent = error.message;
-      }
-    }
-
-    loadProductDetails();
-  </script>
-  <script src="js/api.js"></script>
   <script src="js/auth.js"></script>
-  <script src="js/products.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/product-details.js"></script>
+
 </body>
 </html>

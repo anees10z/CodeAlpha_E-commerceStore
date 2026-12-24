@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Shopping Cart | CodeAlpha Store</title>
+
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/cart.css">
+</head>
+
+<body>
+
+  <header class="navbar">
+    <a href="index.html" class="logo">
+      CodeAlpha<span>Store.</span>
+    </a>
+
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="products.html">Products</a>
+      <a href="login.html">Login</a>
+      <a href="register.html">Register</a>
+      <a href="cart.html" class="active">Cart</a>
+    </nav>
+  </header>
+
+  <main class="container cart-page">
+
+    <div class="cart-page-heading">
+      <p class="eyebrow">YOUR SHOPPING BAG</p>
+      <h1>My Cart</h1>
+      <p>Review your selected products before checkout.</p>
+    </div>
+
+    <div id="cart-container">
+      <div class="cart-loading">
+        <div class="loader"></div>
+        <p>Loading your cart...</p>
+      </div>
+    </div>
+
+  </main>
+
+  <footer>
+    <p>© 2026 CodeAlpha Store. All rights reserved.</p>
+  </footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/cart.js"></script>
+
+</body>
+</html>

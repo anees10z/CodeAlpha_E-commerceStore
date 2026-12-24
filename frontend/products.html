@@ -1,21 +1,26 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
   <title>All Products | CodeAlpha Store</title>
+
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/cart.css">
 </head>
+
 <body>
 
   <header class="navbar">
-    <a href="index.html" class="logo">CodeAlpha<span>Store.</span></a>
+    <a href="index.html" class="logo">
+      CodeAlpha<span>Store.</span>
+    </a>
 
     <nav>
       <a href="index.html">Home</a>
-      <a href="products.html">Products</a>
+      <a href="products.html" class="active">Products</a>
       <a href="login.html">Login</a>
       <a href="register.html">Register</a>
       <a href="cart.html">Cart</a>
@@ -23,6 +28,7 @@
   </header>
 
   <main class="container products-page">
+
     <div class="section-heading">
       <div>
         <p class="eyebrow">EXPLORE OUR COLLECTION</p>
@@ -33,6 +39,7 @@
     <div id="product-list" class="product-grid">
       <p>Loading products...</p>
     </div>
+
   </main>
 
   <footer>
@@ -41,6 +48,8 @@
 
   <script src="js/api.js"></script>
   <script src="js/auth.js"></script>
+  <script src="js/cart.js"></script>
   <script src="js/products.js"></script>
+
 </body>
 </html>
