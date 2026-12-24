@@ -7,6 +7,7 @@ import mongoose from "mongoose";
 import productRoutes from "./routes/productRoutes.js";
 import authRoutes from "./routes/authRoutes.js";
 import cartRoutes from "./routes/cartRoutes.js";
+import orderRoutes from "./routes/orderRoutes.js";
 
 const app = express();
 
@@ -35,11 +36,10 @@ app.use(
 
 app.use(express.json({ limit: "10kb" }));
 
-// No restrictive global limiter: normal browsing and cart operations
-// should not consume a small shared request allowance.
 app.use("/api/auth", authRoutes);
 app.use("/api/products", productRoutes);
 app.use("/api/cart", cartRoutes);
+app.use("/api/orders", orderRoutes);
 
 app.get("/api/health", (req, res) => {
   res.status(200).json({
@@ -61,7 +61,7 @@ app.use((req, res) => {
 });
 
 app.use((err, req, res, next) => {
-  console.error("API Error:", err.message);
+  console.error("API Error:", err);
 
   if (err.message === "Not allowed by CORS") {
     return res.status(403).json({

@@ -1,0 +1,183 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Checkout | CodeAlpha Store</title>
+
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/checkout.css">
+</head>
+
+<body>
+  <header class="navbar">
+    <a href="index.html" class="logo">
+      CodeAlpha<span>Store.</span>
+    </a>
+
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="products.html">Products</a>
+      <a href="login.html">Login</a>
+      <a href="register.html">Register</a>
+      <a href="cart.html">Cart</a>
+    </nav>
+  </header>
+
+  <main class="container checkout-page">
+    <div class="checkout-heading">
+      <p class="eyebrow">ALMOST YOURS</p>
+      <h1>Checkout</h1>
+      <p>Enter your delivery details to place your order.</p>
+    </div>
+
+    <div id="checkout-message" class="checkout-message" hidden></div>
+
+    <div class="checkout-layout" id="checkout-layout">
+      <section class="checkout-form-card">
+        <h2>Shipping Information</h2>
+
+        <form id="checkout-form">
+          <div class="form-group">
+            <label for="fullName">Full Name</label>
+            <input
+              type="text"
+              id="fullName"
+              name="fullName"
+              maxlength="80"
+              autocomplete="name"
+              required
+            >
+          </div>
+
+          <div class="form-group">
+            <label for="phone">Mobile Number</label>
+            <input
+              type="tel"
+              id="phone"
+              name="phone"
+              inputmode="numeric"
+              pattern="[0-9]{10}"
+              maxlength="10"
+              placeholder="10-digit mobile number"
+              autocomplete="tel"
+              required
+            >
+          </div>
+
+          <div class="form-group">
+            <label for="addressLine">Address</label>
+            <textarea
+              id="addressLine"
+              name="addressLine"
+              rows="3"
+              maxlength="200"
+              autocomplete="street-address"
+              required
+            ></textarea>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="city">City</label>
+              <input
+                type="text"
+                id="city"
+                name="city"
+                maxlength="80"
+                autocomplete="address-level2"
+                required
+              >
+            </div>
+
+            <div class="form-group">
+              <label for="state">State</label>
+              <input
+                type="text"
+                id="state"
+                name="state"
+                maxlength="80"
+                autocomplete="address-level1"
+                required
+              >
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="postalCode">PIN Code</label>
+              <input
+                type="text"
+                id="postalCode"
+                name="postalCode"
+                inputmode="numeric"
+                pattern="[1-9][0-9]{5}"
+                maxlength="6"
+                autocomplete="postal-code"
+                required
+              >
+            </div>
+
+            <div class="form-group">
+              <label for="country">Country</label>
+              <input
+                type="text"
+                id="country"
+                name="country"
+                value="India"
+                maxlength="80"
+                autocomplete="country-name"
+                required
+              >
+            </div>
+          </div>
+
+          <div class="payment-method">
+            <h3>Payment Method</h3>
+            <label>
+              <input type="radio" name="paymentMethod" value="COD" checked>
+              Cash on Delivery (COD)
+            </label>
+            <p>Pay when your order is delivered.</p>
+          </div>
+
+          <button type="submit" id="place-order-btn" class="btn place-order-btn">
+            Place Order
+          </button>
+        </form>
+      </section>
+
+      <aside class="checkout-summary">
+        <h2>Order Summary</h2>
+        <div id="checkout-items">
+          <p>Loading your cart...</p>
+        </div>
+        <div class="checkout-summary-line">
+          <span>Subtotal</span>
+          <strong id="checkout-subtotal">₹0</strong>
+        </div>
+        <div class="checkout-summary-line">
+          <span>Shipping</span>
+          <strong>Free</strong>
+        </div>
+        <div class="checkout-summary-line checkout-grand-total">
+          <span>Total</span>
+          <strong id="checkout-total">₹0</strong>
+        </div>
+        <a href="cart.html" class="back-to-cart">← Back to Cart</a>
+      </aside>
+    </div>
+  </main>
+
+  <footer>
+    <p>© 2026 CodeAlpha Store. All rights reserved.</p>
+  </footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/checkout.js"></script>
+</body>
+</html>
